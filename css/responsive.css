@@ -1,0 +1,351 @@
+/* Mobile-first responsive layouts */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 14rem;
+  }
+
+  .site-header > #menu-toggle {
+    display: flex;
+    min-width: 5.5rem;
+    justify-content: center;
+    margin: 0.5rem 1rem 0.5rem auto;
+  }
+
+  body.menu-ready > .site-header > #primary-navigation:not(.is-open),
+  body.menu-ready > #primary-navigation:not(.is-open) {
+    display: none;
+  }
+
+  body.menu-ready > .site-header > #primary-navigation.is-open,
+  body.menu-ready > #primary-navigation.is-open {
+    display: block;
+  }
+
+  .site-header > header > a,
+  body > header > a {
+    flex-wrap: wrap;
+  }
+
+  .site-header > header > a img,
+  body > header > a img {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .site-header > header > a span:last-child,
+  body > header > a span:last-child {
+    flex-basis: 100%;
+    margin-left: 3.45rem;
+    margin-top: -0.75rem;
+  }
+
+  .site-header > header form,
+  body > header form {
+    width: 100%;
+  }
+
+  .site-header > header nav ul,
+  body > header nav ul {
+    gap: 0.25rem;
+  }
+
+  .site-header > nav[aria-label="主要導覽"] ul,
+  body > nav[aria-label="主要導覽"] ul {
+    gap: 0.15rem;
+  }
+
+  .site-header > nav[aria-label="主要導覽"] a,
+  body > nav[aria-label="主要導覽"] a {
+    padding-right: 0.6rem;
+    padding-left: 0.6rem;
+    font-size: 0.92rem;
+  }
+
+  main {
+    width: min(100% - 1.25rem, var(--content-width));
+    padding-top: 1.5rem;
+  }
+
+  main > section[aria-labelledby="hero-title"] {
+    min-height: 20rem;
+  }
+
+  main > section[aria-labelledby="product-list-title"] > form {
+    align-items: stretch;
+  }
+
+  main > section[aria-labelledby="product-list-title"] > form label {
+    width: 100%;
+  }
+
+  main > section[aria-labelledby="product-list-title"] > form select {
+    width: 100%;
+  }
+
+  main > section[aria-labelledby="product-list-title"] > div,
+  main > section#popular-products,
+  main > section[aria-labelledby="weekly-title"],
+  main > section[aria-labelledby="new-products-title"],
+  main > section[aria-labelledby="related-title"],
+  main > section#favorite-products > ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+
+  main > section[aria-labelledby="purchase-title"] form button {
+    width: 100%;
+  }
+
+  main > section[aria-labelledby="purchase-title"] form button + button {
+    margin-top: -0.35rem;
+  }
+
+  main > section[aria-labelledby="product-name"] section[aria-labelledby="thumbnail-title"] img {
+    width: 4.25rem;
+    height: 4.25rem;
+  }
+
+  main > section[aria-labelledby="cart-list-title"],
+  main > section[aria-labelledby="order-detail-title"],
+  main > section#history-orders {
+    overflow-x: auto;
+  }
+
+  main > section[aria-labelledby="cart-list-title"] table,
+  main > section#history-orders table {
+    min-width: 42rem;
+  }
+
+  main > section[aria-labelledby="order-detail-title"] table {
+    min-width: 35rem;
+  }
+
+  main > section[aria-labelledby="member-profile-title"] dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+
+  main > section[aria-labelledby="member-profile-title"] dd {
+    margin-bottom: 0.65rem;
+  }
+
+  main > section#shipping-addresses button {
+    width: 100%;
+    margin: 0.35rem 0;
+  }
+
+  #checkout-form > section[aria-labelledby="recipient-title"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #checkout-form > aside {
+    min-width: 0;
+  }
+
+  body > footer {
+    gap: var(--space-2);
+  }
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+  .site-header > header,
+  body > header {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .site-header > header form,
+  body > header form {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .site-header > header nav,
+  body > header nav {
+    justify-self: end;
+  }
+}
+
+@media (min-width: 768px) {
+  .site-header > header,
+  body > header {
+    grid-template-columns: auto minmax(12rem, 1fr) auto;
+    gap: var(--space-2);
+  }
+
+  .site-header > header > a span:last-child,
+  body > header > a span:last-child {
+    margin-left: -0.4rem;
+  }
+
+  .site-header > header nav ul,
+  body > header nav ul {
+    justify-content: flex-end;
+  }
+
+  .site-header > nav[aria-label="主要導覽"] ul,
+  body > nav[aria-label="主要導覽"] ul {
+    justify-content: center;
+  }
+
+  main:has(> #category-filter) {
+    grid-template-columns: minmax(13rem, 0.28fr) minmax(0, 1fr);
+  }
+
+  main:has(> #category-filter) > nav[aria-label="麵包屑導覽"],
+  main:has(> #category-filter) > header,
+  main:has(> #category-filter) > section[aria-labelledby="product-search-title"] {
+    grid-column: 1 / -1;
+  }
+
+  main:has(> #category-filter) > #category-filter {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  main:has(> #category-filter) > section[aria-labelledby="price-filter-title"] {
+    grid-column: 1;
+    grid-row: 5;
+  }
+
+  main:has(> #category-filter) > section[aria-labelledby="product-list-title"] {
+    grid-column: 2;
+    grid-row: 4 / 6;
+  }
+
+  main:has(> #category-filter) > nav[aria-label="商品分頁"] {
+    grid-column: 2;
+  }
+
+  main > section[aria-labelledby="product-search-title"] form {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  main > section[aria-labelledby="price-filter-title"] form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  main > section[aria-labelledby="price-filter-title"] form button {
+    grid-column: 1 / -1;
+  }
+
+  main:has(> section[aria-labelledby="product-name"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.85fr);
+    gap: 0 var(--space-3);
+  }
+
+  main:has(> section[aria-labelledby="product-name"]) > nav[aria-label="麵包屑導覽"],
+  main:has(> section[aria-labelledby="product-name"]) > section:not([aria-labelledby="product-name"]):not([aria-labelledby="purchase-title"]) {
+    grid-column: 1 / -1;
+  }
+
+  main:has(> section[aria-labelledby="product-name"]) > section[aria-labelledby="product-name"],
+  main:has(> section[aria-labelledby="product-name"]) > section[aria-labelledby="purchase-title"] {
+    align-self: start;
+  }
+
+  main:has(> #empty-cart-message) {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.38fr);
+  }
+
+  main:has(> #empty-cart-message) > nav[aria-label="麵包屑導覽"],
+  main:has(> #empty-cart-message) > header,
+  main:has(> #empty-cart-message) > nav[aria-label="購物流程"] {
+    grid-column: 1 / -1;
+  }
+
+  main:has(> #empty-cart-message) > #empty-cart-message {
+    grid-column: 1 / -1;
+  }
+
+  main:has(> #empty-cart-message) > section[aria-labelledby="cart-list-title"] {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  main:has(> #empty-cart-message) > section[aria-labelledby="coupon-title"] {
+    grid-column: 1;
+    grid-row: 5;
+  }
+
+  main:has(> #empty-cart-message) > aside[aria-labelledby="cart-summary-title"] {
+    grid-column: 2;
+    grid-row: 4 / 6;
+    align-self: start;
+    position: sticky;
+    top: 1rem;
+  }
+
+  #checkout-form {
+    grid-template-columns: minmax(0, 1.5fr) minmax(17rem, 0.8fr);
+    align-items: start;
+  }
+
+  #checkout-form > section[aria-labelledby="recipient-title"] {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #checkout-form > fieldset {
+    min-height: 100%;
+  }
+
+  #checkout-form > section[aria-labelledby="order-detail-title"] {
+    grid-column: 1;
+  }
+
+  #checkout-form > aside {
+    grid-column: 2;
+    grid-row: 3 / span 2;
+    position: sticky;
+    top: 1rem;
+  }
+
+  body > footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-header > header,
+  body > header {
+    gap: var(--space-3);
+  }
+
+  main:has(> #category-filter) {
+    grid-template-columns: minmax(14rem, 0.28fr) minmax(0, 1fr);
+  }
+
+  main > section[aria-labelledby="product-list-title"] > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  main > section[aria-labelledby="product-name"] figure > img {
+    max-height: 38rem;
+  }
+
+  body > footer {
+    grid-template-columns: 1.4fr 1fr 1.4fr 1fr;
+  }
+
+  body > footer > nav[aria-label="社群連結"] {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 359px) {
+  .site-header > nav[aria-label="主要導覽"] a,
+  body > nav[aria-label="主要導覽"] a {
+    padding-right: 0.45rem;
+    padding-left: 0.45rem;
+    font-size: 0.86rem;
+  }
+
+  main > section {
+    padding: 1rem;
+  }
+
+  main > section[aria-labelledby="category-title"] ul,
+  main > section[aria-labelledby="service-title"] ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="管理優選販物購物車商品數量、刪除商品、套用優惠券並確認訂單金額。">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <title>優選販物 | 購物車 - GOOD CHOICE</title>
+</head>
+<body>
+  <!-- Header: 共用網站頁首 -->
+  <header>
+    <a href="index.html" aria-label="前往優選販物首頁">
+      <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&amp;fit=crop&amp;w=240&amp;q=80" alt="優選販物品牌 Logo 示意圖" width="120" height="40">
+      <span>優選販物</span>
+      <span>GOOD CHOICE</span>
+    </a>
+    <form action="products.html" method="get" role="search">
+      <label for="header-search">搜尋商品</label>
+      <input type="search" id="header-search" name="keyword" placeholder="輸入商品名稱或編號">
+      <button type="submit">搜尋</button>
+    </form>
+    <nav aria-label="會員與購物入口">
+      <ul>
+        <li><a href="cart.html" aria-current="page">購物車 <span id="cart-count" data-cart-count aria-live="polite">0</span></a></li>
+        <li><a href="member.html">會員登入</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="開啟主要導覽">選單</button>
+
+  <!-- Nav: 共用主導覽列 -->
+  <nav id="primary-navigation" aria-label="主要導覽">
+    <ul>
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="products.html">商品總覽</a></li>
+      <li><a href="products.html#category-filter">商品分類</a></li>
+      <li><a href="products.html#popular-products">熱門商品</a></li>
+      <li><a href="index.html#limited-offers">優惠活動</a></li>
+      <li><a href="member.html">會員中心</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main: 購物車主要內容 -->
+  <main>
+    <!-- 麵包屑導覽 -->
+    <nav aria-label="麵包屑導覽">
+      <ol>
+        <li><a href="index.html">首頁</a></li>
+        <li><span aria-current="page">購物車</span></li>
+      </ol>
+    </nav>
+
+    <header>
+      <h1>購物車</h1>
+    </header>
+
+    <!-- 購物流程提示 -->
+    <nav aria-label="購物流程">
+      <ol>
+        <li><span aria-current="step">1. 購物車</span></li>
+        <li><span>2. 結帳付款</span></li>
+        <li><span>3. 訂單完成</span></li>
+      </ol>
+    </nav>
+
+    <!-- 預留空購物車提示區塊 -->
+    <section id="empty-cart-message" aria-live="polite" aria-labelledby="empty-cart-title" hidden>
+      <h2 id="empty-cart-title">購物車目前沒有商品</h2>
+      <p>瀏覽商品總覽，將喜歡的商品加入購物車。</p>
+      <a href="products.html">前往商品總覽</a>
+    </section>
+    <p id="cart-status" role="status" aria-live="polite"></p>
+
+    <!-- 購物車商品清單 -->
+    <section id="cart-list-section" aria-labelledby="cart-list-title">
+      <h2 id="cart-list-title">購物車商品清單</h2>
+      <table>
+        <caption>優選販物購物車商品與金額</caption>
+        <thead>
+          <tr>
+            <th scope="col">商品圖片</th>
+            <th scope="col">商品名稱及規格</th>
+            <th scope="col">單價</th>
+            <th scope="col">數量</th>
+            <th scope="col">小計</th>
+            <th scope="col">操作</th>
+          </tr>
+        </thead>
+        <tbody id="cart-items"></tbody>
+      </table>
+    </section>
+
+    <!-- 優惠券 -->
+    <section id="coupon-section" aria-labelledby="coupon-title">
+      <h2 id="coupon-title">優惠券</h2>
+      <form id="coupon-form" action="cart.html" method="get">
+        <label for="coupon-code">優惠券代碼</label>
+        <input type="text" id="coupon-code" name="coupon_code" autocomplete="off">
+        <button type="submit">套用優惠券</button>
+        <button id="remove-coupon" type="button" hidden>移除優惠券</button>
+      </form>
+      <p id="coupon-status" role="status" aria-live="polite">輸入 WELCOME100 可折抵 100 元。</p>
+    </section>
+
+    <!-- 訂單金額摘要 -->
+    <aside id="cart-summary" aria-labelledby="cart-summary-title">
+      <h2 id="cart-summary-title">訂單金額摘要</h2>
+      <dl>
+        <dt>商品總數</dt><dd id="cart-total-quantity">0 件</dd>
+        <dt>商品金額小計</dt><dd id="cart-subtotal">0 元</dd>
+        <dt>優惠折扣</dt><dd id="cart-discount">0 元</dd>
+        <dt>運費</dt><dd id="cart-shipping">0 元</dd>
+        <dt>訂單總金額</dt><dd id="cart-total" aria-live="polite"><strong>0 元</strong></dd>
+      </dl>
+      <a href="products.html">繼續購物</a>
+      <a href="checkout.html">前往結帳</a>
+    </aside>
+  </main>
+
+  <!-- Footer: 共用網站頁尾 -->
+  <footer>
+    <section aria-labelledby="footer-about">
+      <h2 id="footer-about">品牌簡介</h2>
+      <p>優選販物 GOOD CHOICE 致力於提供實用、優質且值得信賴的生活商品。</p>
+    </section>
+    <nav aria-label="頁尾客戶服務">
+      <h2>客戶服務</h2>
+      <ul>
+        <li><a href="member.html">會員中心</a></li>
+        <li><a href="cart.html">購物車</a></li>
+        <li><a href="checkout.html">結帳付款</a></li>
+      </ul>
+    </nav>
+    <section aria-labelledby="shopping-info">
+      <h2 id="shopping-info">購物說明與退換貨政策</h2>
+      <p>購物說明：選購商品後可加入購物車並進行結帳。</p>
+      <p>退換貨政策：商品需於指定期限內保持完整並聯絡客服辦理。</p>
+    </section>
+    <address>
+      <h2>聯絡資訊</h2>
+      <p>客服電話：02-1234-5678</p>
+      <p>電子郵件：service@goodchoice.tw</p>
+    </address>
+    <nav aria-label="社群連結">
+      <h2>社群連結</h2>
+      <ul>
+        <li><a href="#facebook">Facebook</a></li>
+        <li><a href="#instagram">Instagram</a></li>
+        <li><a href="#line">LINE</a></li>
+      </ul>
+    </nav>
+    <p><small>Copyright 2026 優選販物 GOOD CHOICE。保留所有權利。</small></p>
+  </footer>
+  <script src="js/main.js" defer></script>
+  <script src="js/cart.js" defer></script>
+</body>
+</html>

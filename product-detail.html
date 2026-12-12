@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="查看優選販物無線藍牙耳機 P001 的完整規格、庫存、優惠價格與購買選項。">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <title>優選販物 | 無線藍牙耳機商品詳細 - GOOD CHOICE</title>
+</head>
+<body>
+  <!-- Header: 共用網站頁首 -->
+  <header>
+    <a href="index.html" aria-label="前往優選販物首頁">
+      <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&amp;fit=crop&amp;w=240&amp;q=80" alt="優選販物品牌 Logo 示意圖" width="120" height="40">
+      <span>優選販物</span>
+      <span>GOOD CHOICE</span>
+    </a>
+    <form action="products.html" method="get" role="search">
+      <label for="header-search">搜尋商品</label>
+      <input type="search" id="header-search" name="keyword" placeholder="輸入商品名稱或編號">
+      <button type="submit">搜尋</button>
+    </form>
+    <nav aria-label="會員與購物入口">
+      <ul>
+        <li><a href="cart.html">購物車 <span id="cart-count" data-cart-count aria-live="polite">0</span></a></li>
+        <li><a href="member.html">會員登入</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="開啟主要導覽">選單</button>
+
+  <!-- Nav: 共用主導覽列 -->
+  <nav id="primary-navigation" aria-label="主要導覽">
+    <ul>
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="products.html">商品總覽</a></li>
+      <li><a href="products.html#category-filter">商品分類</a></li>
+      <li><a href="products.html#popular-products">熱門商品</a></li>
+      <li><a href="index.html#limited-offers">優惠活動</a></li>
+      <li><a href="member.html">會員中心</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main: 商品詳細主要內容 -->
+  <main>
+    <!-- 麵包屑導覽 -->
+    <nav aria-label="麵包屑導覽">
+      <ol>
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="products.html">商品總覽</a></li>
+        <li><span aria-current="page" data-current-product-name>無線藍牙耳機</span></li>
+      </ol>
+    </nav>
+
+    <!-- 商品圖片展示區 -->
+    <section aria-labelledby="product-name">
+      <h1 id="product-name">無線藍牙耳機</h1>
+      <figure>
+        <img id="product-main-image" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="無線藍牙耳機主要商品圖片">
+        <figcaption id="product-image-caption">無線藍牙耳機 P001 商品示意圖</figcaption>
+      </figure>
+
+      <!-- 商品縮圖區 -->
+      <section id="product-thumbnail-section" aria-labelledby="thumbnail-title">
+        <h2 id="thumbnail-title">商品縮圖</h2>
+        <ul id="product-thumbnails" aria-label="商品圖片選擇"></ul>
+      </section>
+    </section>
+
+    <!-- 商品基本資訊 -->
+    <section aria-labelledby="purchase-title">
+      <h2 id="purchase-title">購買資訊</h2>
+      <p data-product-category>商品分類：3C 數位用品</p>
+      <p data-product-number>商品編號：P001</p>
+      <p data-product-original-price>原價：<del>1,590 元</del></p>
+      <p data-product-sale-price>優惠價：<strong>1,290 元</strong></p>
+      <p data-product-stock>庫存資訊：模擬有現貨（僅供前端示範）</p>
+
+      <form id="product-purchase-form" action="cart.html" method="get">
+        <!-- 商品規格選擇 -->
+        <fieldset>
+          <legend>商品規格選擇</legend>
+          <label for="product-variant">商品規格</label>
+          <select id="product-variant" name="variant">
+            <option value="black">曜石黑</option>
+            <option value="white">雲霧白</option>
+            <option value="blue">深海藍</option>
+          </select>
+        </fieldset>
+
+        <!-- 商品數量選擇 -->
+        <div>
+          <label for="product-quantity">商品數量</label>
+          <div class="quantity-control">
+            <button type="button" data-quantity-decrease aria-label="減少商品數量">−</button>
+            <input type="number" id="product-quantity" name="quantity" value="1" min="1" max="99" step="1" required inputmode="numeric">
+            <button type="button" data-quantity-increase aria-label="增加商品數量">+</button>
+          </div>
+        </div>
+
+        <p>商品小計：<strong id="product-subtotal" aria-live="polite">1,290 元</strong></p>
+        <button type="submit" name="action" value="add-to-cart">加入購物車</button>
+        <button type="submit" name="action" value="buy-now">立即購買</button>
+      </form>
+      <p id="product-action-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- 商品介紹 -->
+    <section aria-labelledby="description-title">
+      <h2 id="description-title">商品介紹</h2>
+      <p data-product-description>輕巧便攜的無線藍牙耳機，適合通勤、工作與娛樂使用。</p>
+    </section>
+
+    <!-- 商品詳細規格表 -->
+    <section aria-labelledby="specification-title">
+      <h2 id="specification-title">商品詳細規格</h2>
+      <table>
+        <caption id="product-specification-caption">無線藍牙耳機 P001 詳細規格表</caption>
+        <tbody id="product-specifications"></tbody>
+      </table>
+    </section>
+
+    <!-- 配送及退換貨說明 -->
+    <section aria-labelledby="shipping-title">
+      <h2 id="shipping-title">配送及退換貨說明</h2>
+      <h3>配送方式</h3>
+      <p>提供宅配到府，訂單確認後約 2 至 4 個工作日出貨並送達。</p>
+      <h3>退換貨說明</h3>
+      <p>商品簽收後享有指定鑑賞期，商品須保持全新完整並附原始包裝與配件。</p>
+    </section>
+
+    <!-- 相關推薦商品 -->
+    <section aria-labelledby="related-title">
+      <h2 id="related-title">相關推薦商品</h2>
+      <div id="related-products"></div>
+    </section>
+  </main>
+
+  <!-- Footer: 共用網站頁尾 -->
+  <footer>
+    <section aria-labelledby="footer-about">
+      <h2 id="footer-about">品牌簡介</h2>
+      <p>優選販物 GOOD CHOICE 致力於提供實用、優質且值得信賴的生活商品。</p>
+    </section>
+    <nav aria-label="頁尾客戶服務">
+      <h2>客戶服務</h2>
+      <ul>
+        <li><a href="member.html">會員中心</a></li>
+        <li><a href="cart.html">購物車</a></li>
+        <li><a href="checkout.html">結帳付款</a></li>
+      </ul>
+    </nav>
+    <section aria-labelledby="shopping-info">
+      <h2 id="shopping-info">購物說明與退換貨政策</h2>
+      <p>購物說明：選購商品後可加入購物車並進行結帳。</p>
+      <p>退換貨政策：商品需於指定期限內保持完整並聯絡客服辦理。</p>
+    </section>
+    <address>
+      <h2>聯絡資訊</h2>
+      <p>客服電話：02-1234-5678</p>
+      <p>電子郵件：service@goodchoice.tw</p>
+    </address>
+    <nav aria-label="社群連結">
+      <h2>社群連結</h2>
+      <ul>
+        <li><a href="#facebook">Facebook</a></li>
+        <li><a href="#instagram">Instagram</a></li>
+        <li><a href="#line">LINE</a></li>
+      </ul>
+    </nav>
+    <p><small>Copyright 2026 優選販物 GOOD CHOICE。保留所有權利。</small></p>
+  </footer>
+  <script src="js/main.js" defer></script>
+  <script src="js/products.js" defer></script>
+</body>
+</html>

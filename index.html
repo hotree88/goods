@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="優選販物 GOOD CHOICE，提供 3C 數位用品、居家生活用品、廚房用品及日常食品的優質購物選擇。">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <title>優選販物 | 首頁 - GOOD CHOICE</title>
+</head>
+<body>
+  <!-- Header: 共用網站頁首 -->
+  <header>
+    <a href="index.html" aria-label="前往優選販物首頁">
+      <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&amp;fit=crop&amp;w=240&amp;q=80" alt="優選販物品牌 Logo 示意圖" width="120" height="40">
+      <span>優選販物</span>
+      <span>GOOD CHOICE</span>
+    </a>
+
+    <!-- 未來可於此加入搜尋表單與購物流程入口 -->
+    <form action="products.html" method="get" role="search">
+      <label for="header-search">搜尋商品</label>
+      <input type="search" id="header-search" name="keyword" placeholder="輸入商品名稱或編號">
+      <button type="submit">搜尋</button>
+    </form>
+
+    <nav aria-label="會員與購物入口">
+      <ul>
+        <li><a href="cart.html">購物車 <span id="cart-count" data-cart-count aria-live="polite">0</span></a></li>
+        <li><a href="member.html">會員登入</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="開啟主要導覽">選單</button>
+
+  <!-- Nav: 共用主導覽列 -->
+  <nav id="primary-navigation" aria-label="主要導覽">
+    <ul>
+      <li><a href="index.html" aria-current="page">首頁</a></li>
+      <li><a href="products.html">商品總覽</a></li>
+      <li><a href="products.html#category-filter">商品分類</a></li>
+      <li><a href="products.html#popular-products">熱門商品</a></li>
+      <li><a href="index.html#limited-offers">優惠活動</a></li>
+      <li><a href="member.html">會員中心</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main: 首頁主要內容 -->
+  <main>
+    <!-- 品牌主視覺 Banner -->
+    <section aria-labelledby="hero-title">
+      <h1 id="hero-title">優選生活，放心選物</h1>
+      <p>GOOD CHOICE 精選實用商品，為日常生活帶來清新選擇。</p>
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="現代簡約購物商店內的品牌主視覺">
+      <a href="products.html">開始購物</a>
+    </section>
+
+    <!-- 品牌介紹 -->
+    <section aria-labelledby="brand-intro-title">
+      <h2 id="brand-intro-title">關於優選販物</h2>
+      <p>優選販物是結合品牌形象與電子商務的現代購物平台，以清新、專業和值得信賴的態度，為消費者挑選兼具品質與實用性的商品。</p>
+    </section>
+
+    <!-- 商品分類入口 -->
+    <section aria-labelledby="category-title">
+      <h2 id="category-title">商品分類</h2>
+      <ul>
+        <li><a href="products.html#product-p001">3C 數位用品</a></li>
+        <li><a href="products.html#product-p002">居家生活用品</a></li>
+        <li><a href="products.html#product-p004">廚房用品</a></li>
+        <li><a href="products.html#product-p005">日常食品</a></li>
+      </ul>
+    </section>
+
+    <!-- 熱門商品推薦 -->
+    <section id="popular-products" aria-labelledby="popular-title">
+      <h2 id="popular-title">熱門商品推薦</h2>
+      <article>
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="無線藍牙耳機示意圖">
+        <h3>無線藍牙耳機</h3>
+        <p>商品編號：P001</p>
+        <p>原價：<del>1,590 元</del></p>
+        <p>優惠價：1,290 元</p>
+        <a href="product-detail.html">查看商品詳細</a>
+      </article>
+      <article>
+        <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="LED 桌上檯燈示意圖">
+        <h3>LED 桌上檯燈</h3>
+        <p>商品編號：P002</p>
+        <p>原價：<del>990 元</del></p>
+        <p>優惠價：790 元</p>
+        <a href="product-detail.html">查看商品詳細</a>
+      </article>
+    </section>
+
+    <!-- 限時優惠活動 -->
+    <section id="limited-offers" aria-labelledby="offer-title">
+      <h2 id="offer-title">限時優惠活動</h2>
+      <p>居家生活用品精選優惠，部分商品限時下殺。</p>
+      <a href="products.html">查看優惠商品</a>
+    </section>
+
+    <!-- 本週精選商品 -->
+    <section aria-labelledby="weekly-title">
+      <h2 id="weekly-title">本週精選商品</h2>
+      <article>
+        <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="智能保溫杯示意圖">
+        <h3>智能保溫杯</h3>
+        <p>商品編號：P003</p>
+        <p>原價：<del>850 元</del></p>
+        <p>優惠價：650 元</p>
+        <a href="product-detail.html">查看商品詳細</a>
+      </article>
+      <article>
+        <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="多功能料理鍋示意圖">
+        <h3>多功能料理鍋</h3>
+        <p>商品編號：P004</p>
+        <p>原價：<del>1,990 元</del></p>
+        <p>優惠價：1,690 元</p>
+        <a href="product-detail.html">查看商品詳細</a>
+      </article>
+      <article>
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="精品咖啡禮盒示意圖">
+        <h3>精品咖啡禮盒</h3>
+        <p>商品編號：P005</p>
+        <p>原價：<del>680 元</del></p>
+        <p>優惠價：550 元</p>
+        <a href="product-detail.html">查看商品詳細</a>
+      </article>
+    </section>
+
+    <!-- 新增優選商品 -->
+    <section aria-labelledby="new-products-title">
+      <h2 id="new-products-title">更多優選商品</h2>
+      <article>
+        <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="人體工學無線滑鼠商品示意圖" loading="lazy">
+        <h3>人體工學無線滑鼠</h3>
+        <p>商品編號：P006</p>
+        <p>原價：<del>990 元</del></p>
+        <p>優惠價：790 元</p>
+        <a href="product-detail.html?product=P006">查看商品詳細</a>
+      </article>
+      <article>
+        <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="木質調香氛擴香組商品示意圖" loading="lazy">
+        <h3>木質調香氛擴香組</h3>
+        <p>商品編號：P007</p>
+        <p>原價：<del>1,090 元</del></p>
+        <p>優惠價：890 元</p>
+        <a href="product-detail.html?product=P007">查看商品詳細</a>
+      </article>
+      <article>
+        <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="手作陶瓷馬克杯商品示意圖" loading="lazy">
+        <h3>手作陶瓷馬克杯</h3>
+        <p>商品編號：P008</p>
+        <p>原價：<del>590 元</del></p>
+        <p>優惠價：480 元</p>
+        <a href="product-detail.html?product=P008">查看商品詳細</a>
+      </article>
+      <article>
+        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="高山烏龍茶禮盒商品示意圖" loading="lazy">
+        <h3>高山烏龍茶禮盒</h3>
+        <p>商品編號：P009</p>
+        <p>原價：<del>980 元</del></p>
+        <p>優惠價：780 元</p>
+        <a href="product-detail.html?product=P009">查看商品詳細</a>
+      </article>
+      <article>
+        <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="綠意室內植栽組商品示意圖" loading="lazy">
+        <h3>綠意室內植栽組</h3>
+        <p>商品編號：P010</p>
+        <p>原價：<del>850 元</del></p>
+        <p>優惠價：690 元</p>
+        <a href="product-detail.html?product=P010">查看商品詳細</a>
+      </article>
+    </section>
+
+    <!-- 品牌服務特色 -->
+    <section aria-labelledby="service-title">
+      <h2 id="service-title">品牌服務特色</h2>
+      <ul>
+        <li>嚴選優質商品</li>
+        <li>安全線上付款</li>
+        <li>快速宅配到府</li>
+        <li>完善退換貨服務</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Footer: 共用網站頁尾 -->
+  <footer>
+    <section aria-labelledby="footer-about">
+      <h2 id="footer-about">品牌簡介</h2>
+      <p>優選販物 GOOD CHOICE 致力於提供實用、優質且值得信賴的生活商品。</p>
+    </section>
+    <nav aria-label="頁尾客戶服務">
+      <h2>客戶服務</h2>
+      <ul>
+        <li><a href="member.html">會員中心</a></li>
+        <li><a href="cart.html">購物車</a></li>
+        <li><a href="checkout.html">結帳付款</a></li>
+      </ul>
+    </nav>
+    <section aria-labelledby="shopping-info">
+      <h2 id="shopping-info">購物說明與退換貨政策</h2>
+      <p>購物說明：選購商品後可加入購物車並進行結帳。</p>
+      <p>退換貨政策：商品需於指定期限內保持完整並聯絡客服辦理。</p>
+    </section>
+    <address>
+      <h2>聯絡資訊</h2>
+      <p>客服電話：02-1234-5678</p>
+      <p>電子郵件：service@goodchoice.tw</p>
+    </address>
+    <nav aria-label="社群連結">
+      <h2>社群連結</h2>
+      <ul>
+        <li><a href="#facebook">Facebook</a></li>
+        <li><a href="#instagram">Instagram</a></li>
+        <li><a href="#line">LINE</a></li>
+      </ul>
+    </nav>
+    <p><small>Copyright 2026 優選販物 GOOD CHOICE。保留所有權利。</small></p>
+  </footer>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

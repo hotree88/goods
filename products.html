@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="瀏覽優選販物全部商品，依分類、價格與排序條件搜尋 3C、居家、廚房及食品商品。">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <title>優選販物 | 商品總覽 - GOOD CHOICE</title>
+</head>
+<body>
+  <!-- Header: 共用網站頁首 -->
+  <header>
+    <a href="index.html" aria-label="前往優選販物首頁">
+      <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&amp;fit=crop&amp;w=240&amp;q=80" alt="優選販物品牌 Logo 示意圖" width="120" height="40">
+      <span>優選販物</span>
+      <span>GOOD CHOICE</span>
+    </a>
+    <form action="products.html" method="get" role="search">
+      <label for="header-search">搜尋商品</label>
+      <input type="search" id="header-search" name="keyword" placeholder="輸入商品名稱或編號">
+      <button type="submit">搜尋</button>
+    </form>
+    <nav aria-label="會員與購物入口">
+      <ul>
+        <li><a href="cart.html">購物車 <span id="cart-count" data-cart-count aria-live="polite">0</span></a></li>
+        <li><a href="member.html">會員登入</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="開啟主要導覽">選單</button>
+
+  <!-- Nav: 共用主導覽列 -->
+  <nav id="primary-navigation" aria-label="主要導覽">
+    <ul>
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="products.html" aria-current="page">商品總覽</a></li>
+      <li><a href="products.html#category-filter">商品分類</a></li>
+      <li><a href="products.html#popular-products">熱門商品</a></li>
+      <li><a href="index.html#limited-offers">優惠活動</a></li>
+      <li><a href="member.html">會員中心</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main: 商品總覽主要內容 -->
+  <main>
+    <!-- 麵包屑導覽 -->
+    <nav aria-label="麵包屑導覽">
+      <ol>
+        <li><a href="index.html">首頁</a></li>
+        <li><span aria-current="page">商品總覽</span></li>
+      </ol>
+    </nav>
+
+    <header>
+      <h1>商品總覽</h1>
+    </header>
+
+    <!-- 商品搜尋表單 -->
+    <section aria-labelledby="product-search-title">
+      <h2 id="product-search-title">商品搜尋</h2>
+      <form action="products.html" method="get">
+        <label for="product-keyword">商品關鍵字</label>
+        <input type="search" id="product-keyword" name="keyword" placeholder="商品名稱或編號">
+        <button type="submit">搜尋商品</button>
+      </form>
+      <a href="products.html#popular-products">清除所有篩選條件</a>
+    </section>
+
+    <!-- 商品分類區 -->
+    <section id="category-filter" aria-labelledby="category-filter-title">
+      <h2 id="category-filter-title">商品分類</h2>
+      <ul>
+        <li><a href="products.html#popular-products" data-category-filter="all">全部商品</a></li>
+        <li><a href="products.html?category=digital#popular-products" data-category-filter="digital">3C 數位用品</a></li>
+        <li><a href="products.html?category=home#popular-products" data-category-filter="home">居家生活用品</a></li>
+        <li><a href="products.html?category=kitchen#popular-products" data-category-filter="kitchen">廚房用品</a></li>
+        <li><a href="products.html?category=food#popular-products" data-category-filter="food">日常食品</a></li>
+      </ul>
+    </section>
+
+    <!-- 價格篩選區 -->
+    <section aria-labelledby="price-filter-title">
+      <h2 id="price-filter-title">價格篩選</h2>
+      <form action="products.html" method="get">
+        <label for="minimum-price">最低價格</label>
+        <input type="number" id="minimum-price" name="minimum_price" min="0" step="1" inputmode="numeric">
+        <label for="maximum-price">最高價格</label>
+        <input type="number" id="maximum-price" name="maximum_price" min="0" step="1" inputmode="numeric">
+        <button type="submit">套用價格篩選</button>
+      </form>
+    </section>
+
+    <!-- 商品排序與數量 -->
+    <section aria-labelledby="product-list-title">
+      <h2 id="product-list-title">商品列表</h2>
+      <form action="products.html" method="get">
+        <label for="product-sort">商品排序</label>
+        <select id="product-sort" name="sort">
+          <option value="popular">熱門程度</option>
+          <option value="price-low">價格由低到高</option>
+          <option value="price-high">價格由高到低</option>
+          <option value="name-asc">商品名稱排序</option>
+        </select>
+        <button type="submit">套用排序</button>
+      </form>
+      <p id="product-count-status" aria-live="polite">正在載入商品資料。</p>
+      <p id="product-filter-status" role="status" aria-live="polite"></p>
+
+      <!-- 商品展示區：由 products.js 依集中商品資料建立商品卡片 -->
+      <div id="popular-products" aria-live="polite"></div>
+    </section>
+
+    <!-- 商品分頁區 -->
+    <nav aria-label="商品分頁">
+      <ol id="product-pagination"></ol>
+    </nav>
+
+  </main>
+
+  <!-- Footer: 共用網站頁尾 -->
+  <footer>
+    <section aria-labelledby="footer-about">
+      <h2 id="footer-about">品牌簡介</h2>
+      <p>優選販物 GOOD CHOICE 致力於提供實用、優質且值得信賴的生活商品。</p>
+    </section>
+    <nav aria-label="頁尾客戶服務">
+      <h2>客戶服務</h2>
+      <ul>
+        <li><a href="member.html">會員中心</a></li>
+        <li><a href="cart.html">購物車</a></li>
+        <li><a href="checkout.html">結帳付款</a></li>
+      </ul>
+    </nav>
+    <section aria-labelledby="shopping-info">
+      <h2 id="shopping-info">購物說明與退換貨政策</h2>
+      <p>購物說明：選購商品後可加入購物車並進行結帳。</p>
+      <p>退換貨政策：商品需於指定期限內保持完整並聯絡客服辦理。</p>
+    </section>
+    <address>
+      <h2>聯絡資訊</h2>
+      <p>客服電話：02-1234-5678</p>
+      <p>電子郵件：service@goodchoice.tw</p>
+    </address>
+    <nav aria-label="社群連結">
+      <h2>社群連結</h2>
+      <ul>
+        <li><a href="#facebook">Facebook</a></li>
+        <li><a href="#instagram">Instagram</a></li>
+        <li><a href="#line">LINE</a></li>
+      </ul>
+    </nav>
+    <p><small>Copyright 2026 優選販物 GOOD CHOICE。保留所有權利。</small></p>
+  </footer>
+  <script src="js/main.js" defer></script>
+  <script src="js/products.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="管理優選販物會員資料、查詢歷史訂單、瀏覽收藏商品及維護收件地址。">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <title>優選販物 | 會員中心 - GOOD CHOICE</title>
+</head>
+<body>
+  <!-- Header: 共用網站頁首 -->
+  <header>
+    <a href="index.html" aria-label="前往優選販物首頁">
+      <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&amp;fit=crop&amp;w=240&amp;q=80" alt="優選販物品牌 Logo 示意圖" width="120" height="40">
+      <span>優選販物</span>
+      <span>GOOD CHOICE</span>
+    </a>
+    <form action="products.html" method="get" role="search">
+      <label for="header-search">搜尋商品</label>
+      <input type="search" id="header-search" name="keyword" placeholder="輸入商品名稱或編號">
+      <button type="submit">搜尋</button>
+    </form>
+    <nav aria-label="會員與購物入口">
+      <ul>
+        <li><a href="cart.html">購物車 <span id="cart-count" data-cart-count aria-live="polite">0</span></a></li>
+        <li><a href="member.html" aria-current="page">會員登入</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="開啟主要導覽">選單</button>
+
+  <!-- Nav: 共用主導覽列 -->
+  <nav id="primary-navigation" aria-label="主要導覽">
+    <ul>
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="products.html">商品總覽</a></li>
+      <li><a href="products.html#category-filter">商品分類</a></li>
+      <li><a href="products.html#popular-products">熱門商品</a></li>
+      <li><a href="index.html#limited-offers">優惠活動</a></li>
+      <li><a href="member.html" aria-current="page">會員中心</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main: 會員中心主要內容 -->
+  <main>
+    <header>
+      <h1>會員中心</h1>
+    </header>
+
+    <!-- 會員基本資料 -->
+    <section aria-labelledby="member-profile-title">
+      <h2 id="member-profile-title">會員基本資料</h2>
+      <dl>
+        <dt>會員姓名</dt>
+        <dd>陳小明</dd>
+        <dt>會員電子郵件</dt>
+        <dd>ming@example.com</dd>
+        <dt>聯絡電話</dt>
+        <dd>0912-345-678</dd>
+      </dl>
+      <button type="button">修改會員資料</button>
+    </section>
+
+    <!-- 會員功能導覽 -->
+    <nav aria-label="會員功能導覽">
+      <h2>會員功能</h2>
+      <ul>
+        <li><a href="#history-orders">歷史訂單</a></li>
+        <li><a href="#favorite-products">收藏商品</a></li>
+        <li><a href="#shipping-addresses">收件地址管理</a></li>
+      </ul>
+    </nav>
+
+    <!-- 歷史訂單清單 -->
+    <section id="history-orders" aria-labelledby="history-orders-title">
+      <h2 id="history-orders-title">歷史訂單清單</h2>
+      <table>
+        <caption>會員歷史訂單列表</caption>
+        <thead>
+          <tr>
+            <th scope="col">訂單編號</th>
+            <th scope="col">訂購日期</th>
+            <th scope="col">訂單金額</th>
+            <th scope="col">訂單狀態</th>
+            <th scope="col">訂單明細</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>GC202611280001</td>
+            <td>2026-11-28</td>
+            <td>1,940 元</td>
+            <td>處理中</td>
+            <td><a href="#order-gc202611280001">查看訂單明細</a></td>
+          </tr>
+          <tr>
+            <td>GC202611150002</td>
+            <td>2026-11-15</td>
+            <td>790 元</td>
+            <td>已完成</td>
+            <td><a href="#order-gc202611150002">查看訂單明細</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <section id="order-gc202611280001" aria-labelledby="order-one-title">
+        <h3 id="order-one-title">訂單 GC202611280001 明細</h3>
+        <p>無線藍牙耳機 P001 × 1，智能保溫杯 P003 × 1。</p>
+      </section>
+      <section id="order-gc202611150002" aria-labelledby="order-two-title">
+        <h3 id="order-two-title">訂單 GC202611150002 明細</h3>
+        <p>LED 桌上檯燈 P002 × 1。</p>
+      </section>
+    </section>
+
+    <!-- 收藏商品清單 -->
+    <section id="favorite-products" aria-labelledby="favorite-products-title">
+      <h2 id="favorite-products-title">收藏商品清單</h2>
+      <ul>
+        <li>
+          <article>
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="收藏商品無線藍牙耳機示意圖">
+            <h3>無線藍牙耳機</h3>
+            <p>P001｜優惠價 1,290 元</p>
+            <a href="product-detail.html">查看商品詳細</a>
+            <button type="button" aria-label="取消收藏無線藍牙耳機">取消收藏</button>
+          </article>
+        </li>
+        <li>
+          <article>
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="收藏商品精品咖啡禮盒示意圖">
+            <h3>精品咖啡禮盒</h3>
+            <p>P005｜優惠價 550 元</p>
+            <a href="product-detail.html">查看商品詳細</a>
+            <button type="button" aria-label="取消收藏精品咖啡禮盒">取消收藏</button>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 收件地址管理 -->
+    <section id="shipping-addresses" aria-labelledby="shipping-addresses-title">
+      <h2 id="shipping-addresses-title">收件地址管理</h2>
+      <address>
+        <h3>預設收件地址</h3>
+        <p>收件人：陳小明</p>
+        <p>電話：0912-345-678</p>
+        <p>地址：臺北市中正區示範路 100 號 5 樓</p>
+      </address>
+      <button type="button">新增收件地址</button>
+      <button type="button">編輯收件地址</button>
+    </section>
+
+    <!-- 登出 -->
+    <section aria-labelledby="logout-title">
+      <h2 id="logout-title">帳戶登出</h2>
+      <button type="button" aria-label="登出優選販物會員帳戶">登出</button>
+    </section>
+
+    <p aria-live="polite">會員資料與訂單狀態更新結果將顯示於此。</p>
+  </main>
+
+  <!-- Footer: 共用網站頁尾 -->
+  <footer>
+    <section aria-labelledby="footer-about">
+      <h2 id="footer-about">品牌簡介</h2>
+      <p>優選販物 GOOD CHOICE 致力於提供實用、優質且值得信賴的生活商品。</p>
+    </section>
+    <nav aria-label="頁尾客戶服務">
+      <h2>客戶服務</h2>
+      <ul>
+        <li><a href="member.html">會員中心</a></li>
+        <li><a href="cart.html">購物車</a></li>
+        <li><a href="checkout.html">結帳付款</a></li>
+      </ul>
+    </nav>
+    <section aria-labelledby="shopping-info">
+      <h2 id="shopping-info">購物說明與退換貨政策</h2>
+      <p>購物說明：選購商品後可加入購物車並進行結帳。</p>
+      <p>退換貨政策：商品需於指定期限內保持完整並聯絡客服辦理。</p>
+    </section>
+    <address>
+      <h2>聯絡資訊</h2>
+      <p>客服電話：02-1234-5678</p>
+      <p>電子郵件：service@goodchoice.tw</p>
+    </address>
+    <nav aria-label="社群連結">
+      <h2>社群連結</h2>
+      <ul>
+        <li><a href="#facebook">Facebook</a></li>
+        <li><a href="#instagram">Instagram</a></li>
+        <li><a href="#line">LINE</a></li>
+      </ul>
+    </nav>
+    <p><small>Copyright 2026 優選販物 GOOD CHOICE。保留所有權利。</small></p>
+  </footer>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

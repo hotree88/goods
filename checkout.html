@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="填寫優選販物收件資料、選擇配送與付款方式並確認訂單內容與金額。">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <title>優選販物 | 結帳付款 - GOOD CHOICE</title>
+</head>
+<body>
+  <!-- Header: 共用網站頁首 -->
+  <header>
+    <a href="index.html" aria-label="前往優選販物首頁">
+      <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&amp;fit=crop&amp;w=240&amp;q=80" alt="優選販物品牌 Logo 示意圖" width="120" height="40">
+      <span>優選販物</span>
+      <span>GOOD CHOICE</span>
+    </a>
+    <form action="products.html" method="get" role="search">
+      <label for="header-search">搜尋商品</label>
+      <input type="search" id="header-search" name="keyword" placeholder="輸入商品名稱或編號">
+      <button type="submit">搜尋</button>
+    </form>
+    <nav aria-label="會員與購物入口">
+      <ul>
+        <li><a href="cart.html">購物車 <span id="cart-count" data-cart-count aria-live="polite">0</span></a></li>
+        <li><a href="member.html">會員登入</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="開啟主要導覽">選單</button>
+
+  <!-- Nav: 共用主導覽列 -->
+  <nav id="primary-navigation" aria-label="主要導覽">
+    <ul>
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="products.html">商品總覽</a></li>
+      <li><a href="products.html#category-filter">商品分類</a></li>
+      <li><a href="products.html#popular-products">熱門商品</a></li>
+      <li><a href="index.html#limited-offers">優惠活動</a></li>
+      <li><a href="member.html">會員中心</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main: 結帳付款主要內容 -->
+  <main>
+    <!-- 麵包屑導覽 -->
+    <nav aria-label="麵包屑導覽">
+      <ol>
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="cart.html">購物車</a></li>
+        <li><span aria-current="page">結帳付款</span></li>
+      </ol>
+    </nav>
+
+    <header>
+      <h1>結帳付款</h1>
+    </header>
+
+    <!-- 結帳流程進度 -->
+    <nav aria-label="結帳流程進度">
+      <ol>
+        <li><a href="cart.html">1. 購物車</a></li>
+        <li><span aria-current="step">2. 結帳付款</span></li>
+        <li><span>3. 訂單完成</span></li>
+      </ol>
+    </nav>
+
+    <p id="checkout-simulation-notice">前端模擬結帳：不會進行真實付款，也不代表實際出貨。</p>
+    <section id="checkout-empty" aria-labelledby="checkout-empty-title" hidden>
+      <h2 id="checkout-empty-title">購物車沒有可結帳商品</h2>
+      <p>請先返回購物車加入商品，再進行結帳。</p>
+      <a href="cart.html">返回購物車</a>
+    </section>
+
+    <!-- 收件人資訊表單 -->
+    <form id="checkout-form" action="member.html" method="post">
+      <section aria-labelledby="recipient-title">
+        <h2 id="recipient-title">收件人資訊</h2>
+
+        <div>
+          <label for="recipient-name">收件人姓名</label>
+          <input type="text" id="recipient-name" name="recipient_name" autocomplete="name" required>
+        </div>
+
+        <div>
+          <label for="recipient-phone">聯絡電話</label>
+          <input type="tel" id="recipient-phone" name="recipient_phone" autocomplete="tel" required inputmode="tel">
+        </div>
+
+        <div>
+          <label for="recipient-email">電子郵件</label>
+          <input type="email" id="recipient-email" name="recipient_email" autocomplete="email" required>
+        </div>
+
+        <div>
+          <label for="recipient-city">縣市</label>
+          <input type="text" id="recipient-city" name="recipient_city" autocomplete="address-level1" required>
+        </div>
+
+        <div>
+          <label for="recipient-district">鄉鎮市區</label>
+          <input type="text" id="recipient-district" name="recipient_district" autocomplete="address-level2" required>
+        </div>
+
+        <div>
+          <label for="recipient-address">詳細地址</label>
+          <input type="text" id="recipient-address" name="recipient_address" autocomplete="street-address" required>
+        </div>
+      </section>
+
+      <!-- 配送方式選擇 -->
+      <fieldset>
+        <legend>配送方式選擇</legend>
+        <div>
+          <input type="radio" id="shipping-home" name="shipping_method" value="home" required>
+          <label for="shipping-home">宅配到府</label>
+        </div>
+        <div>
+          <input type="radio" id="shipping-store" name="shipping_method" value="store">
+          <label for="shipping-store">超商取貨</label>
+        </div>
+      </fieldset>
+
+      <!-- 付款方式選擇 -->
+      <fieldset>
+        <legend>付款方式選擇</legend>
+        <div>
+          <input type="radio" id="payment-credit" name="payment_method" value="credit" required>
+          <label for="payment-credit">信用卡付款</label>
+        </div>
+        <div>
+          <input type="radio" id="payment-cod" name="payment_method" value="cod">
+          <label for="payment-cod">貨到付款</label>
+        </div>
+        <div>
+          <input type="radio" id="payment-transfer" name="payment_method" value="transfer">
+          <label for="payment-transfer">銀行轉帳</label>
+        </div>
+      </fieldset>
+
+      <!-- 訂單商品明細 -->
+      <section aria-labelledby="order-detail-title">
+        <h2 id="order-detail-title">訂單商品明細</h2>
+        <table>
+          <caption>本次結帳商品、數量與價格</caption>
+          <thead>
+            <tr>
+              <th scope="col">商品名稱</th>
+              <th scope="col">商品編號</th>
+              <th scope="col">數量</th>
+              <th scope="col">單價</th>
+              <th scope="col">小計</th>
+            </tr>
+          </thead>
+          <tbody id="checkout-items"></tbody>
+        </table>
+      </section>
+
+      <!-- 訂單金額與備註 -->
+      <aside aria-labelledby="checkout-summary-title">
+        <h2 id="checkout-summary-title">訂單金額摘要</h2>
+        <dl>
+          <dt>商品金額小計</dt><dd id="checkout-subtotal">0 元</dd>
+          <dt>優惠折扣</dt><dd id="checkout-discount">0 元</dd>
+          <dt>運費</dt><dd id="checkout-shipping">0 元</dd>
+          <dt>訂單總金額</dt><dd id="checkout-total" aria-live="polite"><strong>0 元</strong></dd>
+        </dl>
+
+        <div>
+          <label for="order-note">訂單備註</label>
+          <textarea id="order-note" name="order_note" rows="5" cols="40" placeholder="請輸入配送或訂單需求"></textarea>
+        </div>
+
+        <div>
+          <input type="checkbox" id="privacy-consent" name="privacy_consent" value="accepted" required>
+          <label for="privacy-consent">我已閱讀並同意個人資料使用與隱私政策</label>
+        </div>
+
+        <button type="submit">確認訂購</button>
+        <p><a href="member.html">結帳完成後返回會員中心</a></p>
+      </aside>
+    </form>
+
+    <p id="checkout-status" role="status" aria-live="polite">請確認必填欄位及訂單資訊後再送出訂購。</p>
+
+    <!-- 模擬訂單成功後顯示；不代表已收款或實際出貨 -->
+    <section id="checkout-success" aria-labelledby="checkout-success-title" hidden>
+      <h2 id="checkout-success-title">模擬訂單成立</h2>
+      <p>本頁僅建立前端測試資料，不代表真實付款或實際出貨。</p>
+      <p>模擬訂單編號：<strong id="checkout-order-number"></strong></p>
+      <a href="member.html">前往會員中心查看訂單</a>
+    </section>
+  </main>
+
+  <!-- Footer: 共用網站頁尾 -->
+  <footer>
+    <section aria-labelledby="footer-about">
+      <h2 id="footer-about">品牌簡介</h2>
+      <p>優選販物 GOOD CHOICE 致力於提供實用、優質且值得信賴的生活商品。</p>
+    </section>
+    <nav aria-label="頁尾客戶服務">
+      <h2>客戶服務</h2>
+      <ul>
+        <li><a href="member.html">會員中心</a></li>
+        <li><a href="cart.html">購物車</a></li>
+        <li><a href="checkout.html">結帳付款</a></li>
+      </ul>
+    </nav>
+    <section aria-labelledby="shopping-info">
+      <h2 id="shopping-info">購物說明與退換貨政策</h2>
+      <p>購物說明：選購商品後可加入購物車並進行結帳。</p>
+      <p>退換貨政策：商品需於指定期限內保持完整並聯絡客服辦理。</p>
+    </section>
+    <address>
+      <h2>聯絡資訊</h2>
+      <p>客服電話：02-1234-5678</p>
+      <p>電子郵件：service@goodchoice.tw</p>
+    </address>
+    <nav aria-label="社群連結">
+      <h2>社群連結</h2>
+      <ul>
+        <li><a href="#facebook">Facebook</a></li>
+        <li><a href="#instagram">Instagram</a></li>
+        <li><a href="#line">LINE</a></li>
+      </ul>
+    </nav>
+    <p><small>Copyright 2026 優選販物 GOOD CHOICE。保留所有權利。</small></p>
+  </footer>
+  <script src="js/main.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+/* Motion is decorative; all content remains visible without animation support. */
+@keyframes good-choice-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes good-choice-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+main > section[aria-labelledby="hero-title"],
+main > section[aria-labelledby="brand-intro-title"],
+main > section[aria-labelledby="category-title"],
+main > section#popular-products,
+main > section[aria-labelledby="offer-title"],
+main > section[aria-labelledby="weekly-title"],
+main > section[aria-labelledby="new-products-title"],
+main > section[aria-labelledby="service-title"] {
+  animation: good-choice-fade-up 520ms ease both;
+}
+
+main > section[aria-labelledby="product-list-title"] article,
+main > section[aria-labelledby="related-title"] article,
+main > section#favorite-products article {
+  animation: good-choice-soft-in 420ms ease both;
+}
+
+main > section[aria-labelledby="product-name"] figure > img {
+  transition: filter 220ms ease, transform 220ms ease;
+}
+
+main > section[aria-labelledby="product-name"] figure > img:hover {
+  filter: saturate(1.05);
+  transform: scale(1.01);
+}
+
+button,
+main > section[aria-labelledby="category-title"] li a,
+main > section[aria-labelledby="product-list-title"] article {
+  transition-duration: 180ms;
+}
+
+/* Hook for future dialog markup; no dialog or script is added in this phase. */
+dialog {
+  opacity: 0;
+  transform: translateY(0.5rem) scale(0.98);
+  transition: opacity 180ms ease, transform 180ms ease, overlay 180ms allow-discrete, display 180ms allow-discrete;
+}
+
+dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
